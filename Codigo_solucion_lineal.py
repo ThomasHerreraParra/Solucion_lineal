@@ -75,18 +75,22 @@ for it in range(max_iter):
 
     error = 0.0
 
+    g= 0.3
+
     for i in range(1, nx - 1):
         for j in range(1, ny - 1):
 
             if fijo[i, j]:
                 continue
-
-            laplace = 0.25 * (
+    
+            laplace = (
                 u[i + 1, j] +
                 u[i - 1, j] +
                 u[i, j + 1] +
                 u[i, j - 1]
-            )
+            ) / 4.0
+
+            laplace += g * (u[i - 1, j] - u[i, j])
 
             nuevo = omega * laplace + (1 - omega) * u[i, j]
 
